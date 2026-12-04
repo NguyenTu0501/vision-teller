@@ -21,6 +21,7 @@
 - [x] `sql-insert`: Interactive SQL `INSERT INTO users ... VALUES ...` with schema & primary key validation, row append, and commit.
 - [x] `sql-update`: Interactive SQL `UPDATE users SET ... [WHERE ...]` with row scanning, in-place cell highlighting, and commit.
 - [x] `sql-delete`: Interactive SQL `DELETE FROM users [WHERE ...]` with row marking, removal, and commit.
+- [x] `sql-join`: Interactive SQL `INNER`, `LEFT`, `RIGHT`, and `FULL OUTER JOIN` across `employees` and `departments` with optional `WHERE` filtering.
 
 ## Planned Topics
 - [ ] `js-event-loop`: Call Stack, Web APIs, Microtask Queue, and Macrotask Queue execution order.

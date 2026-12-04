@@ -11,12 +11,14 @@ import { selectionSortVisualization } from './algorithms/selection-sort';
 import { singlyLinkedListVisualization } from './algorithms/singly-linked-list';
 import { sqlDeleteVisualization } from './database/sql-delete';
 import { sqlInsertVisualization } from './database/sql-insert';
+import { sqlJoinVisualization } from './database/sql-join';
 import { sqlSelectWhereVisualization } from './database/sql-select-where';
 import { sqlUpdateVisualization } from './database/sql-update';
 
 // Register new visualization modules here
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const VISUALIZATION_REGISTRY: VisualizationModule<any, any>[] = [
+  sqlJoinVisualization,
   arrayOperationsVisualization,
   singlyLinkedListVisualization,
   doublyLinkedListVisualization,
