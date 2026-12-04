@@ -22,6 +22,7 @@
 - [x] `sql-update`: Interactive SQL `UPDATE users SET ... [WHERE ...]` with row scanning, in-place cell highlighting, and commit.
 - [x] `sql-delete`: Interactive SQL `DELETE FROM users [WHERE ...]` with row marking, removal, and commit.
 - [x] `sql-join`: Interactive SQL `INNER`, `LEFT`, `RIGHT`, and `FULL OUTER JOIN` across `employees` and `departments` with optional `WHERE` filtering.
+- [x] `sql-aggregate-groupby`: SQL execution order `FROM → WHERE → GROUP BY → COUNT/SUM/AVG/MAX/MIN → HAVING` with live group buckets.
 
 ## Planned Topics
 - [ ] `js-event-loop`: Call Stack, Web APIs, Microtask Queue, and Macrotask Queue execution order.
