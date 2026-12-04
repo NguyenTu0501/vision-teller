@@ -10,6 +10,7 @@
 - [x] `insertion-sort`: Step-by-step key selection, shifting, and insertion animation with custom array input.
 - [x] `quick-sort`: Divide & Conquer Lomuto partitioning with Pivot, `i`/`j` pointers, active subarray range, and recursion depth.
 - [x] `merge-sort`: Recursive Left/Right splitting, temporary merge buffer, and depth-aware animation.
+- [x] `binary-tree`: Interactive BST with Insert, Delete (including Root Inorder Successor), BFT, DFT (Pre/In/Post), BFS, and DFS.
 
 ## Databases (`database`)
 - [x] `sql-select-where`: Interactive SQL `SELECT ... FROM users [WHERE ...]` pipeline with live mock table scanning, row filtering, column projection, and custom query input.
