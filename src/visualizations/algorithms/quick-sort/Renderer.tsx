@@ -9,11 +9,12 @@ interface Props {
 export function QuickSortRenderer({ step }: Props) {
   const { locale } = useI18n();
   const maxVal = Math.max(...step.items.map((i) => i.value), 1);
+  const dropOffset = Math.min(step.depth, 3) * 26;
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18, width: '100%' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16, width: '100%' }}>
       {/* Active Subarray & Recursion Depth Header */}
-      <div style={{ display: 'flex', gap: 10, alignItems: 'center', minHeight: 26, flexWrap: 'wrap' }}>
+      <div style={{ display: 'flex', gap: 10, alignItems: 'center', minHeight: 28, flexWrap: 'wrap' }}>
         {step.activeRange && (
           <span
             style={{
@@ -26,7 +27,7 @@ export function QuickSortRenderer({ step }: Props) {
               border: '1px solid var(--vt-accent)',
             }}
           >
-            {locale === 'vi' ? 'Đoạn phân hoạch:' : 'Active Range:'} [{step.activeRange[0]}..{step.activeRange[1]}]
+            {locale === 'vi' ? 'Đoạn đang phân hoạch:' : 'Partitioning Range:'} [{step.activeRange[0]}..{step.activeRange[1]}]
           </span>
         )}
         {step.depth > 0 && (
@@ -41,23 +42,51 @@ export function QuickSortRenderer({ step }: Props) {
               border: '1px solid var(--vt-border-strong)',
             }}
           >
-            {locale === 'vi' ? `Độ sâu đệ quy: ${step.depth}` : `Recursion Depth: ${step.depth}`}
+            {locale === 'vi' ? `Tầng đệ quy: ${step.depth}` : `Depth Level: ${step.depth}`}
           </span>
         )}
       </div>
 
-      {/* Responsive Bars */}
+      {/* Depth-Aware Bars Stage */}
       <div
         style={{
+          position: 'relative',
           display: 'flex',
           alignItems: 'flex-end',
           justifyContent: 'center',
           gap: 12,
-          height: 215,
+          height: 270,
+          paddingBottom: 88,
           width: '100%',
           maxWidth: 780,
         }}
       >
+        {/* Main Array Baseline */}
+        <div
+          style={{
+            position: 'absolute',
+            left: 0,
+            right: 0,
+            bottom: 86,
+            borderBottom: '1px dashed var(--vt-border-strong)',
+            pointerEvents: 'none',
+          }}
+        >
+          <span
+            style={{
+              position: 'absolute',
+              left: 4,
+              top: -16,
+              fontSize: 10,
+              fontWeight: 600,
+              color: 'var(--vt-text-muted)',
+              opacity: 0.75,
+            }}
+          >
+            {locale === 'vi' ? 'Mảng chính' : 'Main Array'}
+          </span>
+        </div>
+
         {step.items.map((item, idx) => {
           const isSwapped = step.swappedIndices.includes(idx);
           const isPivot = step.pivotIndex === idx;
@@ -76,7 +105,7 @@ export function QuickSortRenderer({ step }: Props) {
             tag = 'SWAP';
           } else if (isPivot) {
             bg = '#8b5cf6';
-            tag = 'PIVOT';
+            tag = isSorted ? 'PIVOT ✓' : 'PIVOT';
           } else if (isJ) {
             bg = '#f59e0b';
             tag = 'j';
@@ -88,12 +117,19 @@ export function QuickSortRenderer({ step }: Props) {
             tag = '✓';
           }
 
-          const barHeight = Math.max(42, Math.round((item.value / maxVal) * 160));
+          const barHeight = Math.max(38, Math.round((item.value / maxVal) * 140));
+          const isDropped = inRange && !isSorted && step.depth > 0;
           const dimmed = step.activeRange !== null && !inRange && !isSorted;
 
           return (
-            <div
+            <motion.div
               key={item.id}
+              layout
+              animate={{
+                y: isDropped ? dropOffset : 0,
+                opacity: dimmed ? 0.38 : 1,
+              }}
+              transition={{ type: 'spring', stiffness: 300, damping: 24 }}
               style={{
                 flex: '1 1 0',
                 maxWidth: 56,
@@ -101,14 +137,11 @@ export function QuickSortRenderer({ step }: Props) {
                 display: 'flex',
                 flexDirection: 'column',
                 alignItems: 'center',
-                gap: 6,
-                opacity: dimmed ? 0.42 : 1,
-                transition: 'opacity 0.2s ease',
+                gap: 5,
+                zIndex: isDropped ? 2 : 1,
               }}
             >
-              <motion.div
-                layout
-                transition={{ type: 'spring', stiffness: 320, damping: 24 }}
+              <div
                 style={{
                   width: '100%',
                   height: barHeight,
@@ -122,16 +155,20 @@ export function QuickSortRenderer({ step }: Props) {
                   fontWeight: 700,
                   fontSize: 15,
                   color: '#ffffff',
-                  outline: inRange && !isPivot && !isSwapped && !isJ ? '2px solid rgba(56, 189, 248, 0.35)' : 'none',
-                  boxShadow: isPivot || isSwapped ? `0 0 16px ${bg}80` : 'none',
+                  outline: isDropped && !isPivot && !isSwapped && !isJ ? '2px solid rgba(56, 189, 248, 0.45)' : 'none',
+                  boxShadow: isDropped
+                    ? `0 10px 20px rgba(2, 6, 23, 0.35), 0 0 14px ${bg}55`
+                    : isSorted
+                      ? '0 0 10px rgba(16, 185, 129, 0.25)'
+                      : 'none',
                 }}
               >
                 {item.value}
-              </motion.div>
-              <span style={{ fontSize: 10.5, fontWeight: 700, height: 14, color: bg }}>
+              </div>
+              <span style={{ fontSize: 10.5, fontWeight: 700, height: 14, color: bg, whiteSpace: 'nowrap' }}>
                 {tag}
               </span>
-            </div>
+            </motion.div>
           );
         })}
       </div>
@@ -142,7 +179,7 @@ export function QuickSortRenderer({ step }: Props) {
         <span><b style={{ color: '#38bdf8' }}>■</b> {locale === 'vi' ? 'Mốc i (<= Pivot)' : 'Pointer i (<= Pivot)'}</span>
         <span><b style={{ color: '#f59e0b' }}>■</b> {locale === 'vi' ? 'Đang quét j' : 'Scanning j'}</span>
         <span><b style={{ color: '#ef4444' }}>■</b> {locale === 'vi' ? 'Hoán đổi' : 'Swapped'}</span>
-        <span><b style={{ color: '#10b981' }}>■</b> {locale === 'vi' ? 'Đã cố định' : 'Sorted'}</span>
+        <span><b style={{ color: '#10b981' }}>■</b> {locale === 'vi' ? 'Đã cố định (lên mảng chính)' : 'Sorted (Main Array)'}</span>
       </div>
     </div>
   );
