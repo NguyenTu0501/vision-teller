@@ -75,7 +75,7 @@ export function SimulationWorkspace<TParams, TStep extends BaseStep>({
       {/* Animation Stage */}
       <div
         style={{
-          minHeight: 300,
+          minHeight: 420,
           backgroundColor: 'var(--vt-stage)',
           backgroundImage: 'radial-gradient(var(--vt-stage-dot) 1px, transparent 1px)',
           backgroundSize: '20px 20px',
@@ -85,7 +85,7 @@ export function SimulationWorkspace<TParams, TStep extends BaseStep>({
           alignItems: 'center',
           justifyContent: 'center',
           padding: 24,
-          overflowX: 'auto',
+          overflow: 'hidden',
           boxShadow: 'var(--vt-shadow)',
         }}
       >

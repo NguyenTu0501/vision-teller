@@ -9,6 +9,7 @@
 - [x] `selection-sort`: Step-by-step minimum scan and swap animation with custom array input.
 - [x] `insertion-sort`: Step-by-step key selection, shifting, and insertion animation with custom array input.
 - [x] `quick-sort`: Divide & Conquer Lomuto partitioning with Pivot, `i`/`j` pointers, active subarray range, and recursion depth.
+- [x] `merge-sort`: Recursive Left/Right splitting, temporary merge buffer, and depth-aware animation.
 
 ## Planned Topics
 - [ ] `js-event-loop`: Call Stack, Web APIs, Microtask Queue, and Macrotask Queue execution order.
