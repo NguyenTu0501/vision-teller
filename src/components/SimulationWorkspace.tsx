@@ -1,5 +1,5 @@
 import { CSSProperties, useMemo, useState } from 'react';
-import { Play, Pause, SkipBack, SkipForward, RotateCcw } from 'lucide-react';
+import { Play, Pause, SkipBack, SkipForward, RotateCcw, Volume2, VolumeX } from 'lucide-react';
 import { DOMAIN_LABELS, useI18n } from '../core/i18n';
 import { BaseStep, VisualizationModule } from '../core/types';
 import { useSimulationPlayer } from '../core/useSimulationPlayer';
@@ -11,7 +11,7 @@ interface Props<TParams, TStep extends BaseStep> {
 export function SimulationWorkspace<TParams, TStep extends BaseStep>({
   module,
 }: Props<TParams, TStep>) {
-  const { t, ui } = useI18n();
+  const { locale, t, ui } = useI18n();
   const [params, setParams] = useState<TParams>(module.defaultParams);
 
   const steps = useMemo(() => module.generateSteps(params), [module, params]);
@@ -175,7 +175,19 @@ export function SimulationWorkspace<TParams, TStep extends BaseStep>({
           </button>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+          <button
+            onClick={player.toggleSound}
+            style={btnStyle}
+            title={
+              player.soundEnabled
+                ? locale === 'vi' ? 'Tắt âm thanh hoàn thành' : 'Mute completion sound'
+                : locale === 'vi' ? 'Bật âm thanh hoàn thành' : 'Enable completion sound'
+            }
+          >
+            {player.soundEnabled ? <Volume2 size={16} color="var(--vt-accent)" /> : <VolumeX size={16} />}
+          </button>
+
           <span style={{ fontSize: 13, color: 'var(--vt-text-muted)', fontWeight: 600 }}>{t(ui.speedLabel)}</span>
           {[
             { label: '0.5x', ms: 1800 },
