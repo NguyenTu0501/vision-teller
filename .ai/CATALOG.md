@@ -1,0 +1,14 @@
+# Visualization Catalog
+
+## Web Engineering (`web`)
+- [x] `how-the-web-works`: DNS lookup -> TCP 3-Way Handshake -> TLS 1.3 -> HTTP -> DOM/CSSOM rendering pipeline (`cold-visit` vs `warm-visit` with `304 Not Modified`).
+- [x] `api-request-lifecycle`: Interactive HTTP & REST API request flow across Browser, API Gateway/Auth Middleware, Redis Cache, and Database (`200 OK`, `Cache Hit`, `401 Unauthorized`).
+
+## Algorithms & Data Structures (`algorithms`)
+- [x] `bubble-sort`: Step-by-step comparison and swap animation with custom array input.
+- [x] `selection-sort`: Step-by-step minimum scan and swap animation with custom array input.
+- [x] `insertion-sort`: Step-by-step key selection, shifting, and insertion animation with custom array input.
+
+## Planned Topics
+- [ ] `js-event-loop`: Call Stack, Web APIs, Microtask Queue, and Macrotask Queue execution order.
+- [ ] `jwt-auth-flow`: Access Token & Refresh Token lifecycle with silent token rotation.

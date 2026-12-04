@@ -1,0 +1,12 @@
+import { VisualizationModule } from '../core/types';
+import { bubbleSortVisualization } from './algorithms/bubble-sort';
+import { insertionSortVisualization } from './algorithms/insertion-sort';
+import { selectionSortVisualization } from './algorithms/selection-sort';
+
+// Register new visualization modules here
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export const VISUALIZATION_REGISTRY: VisualizationModule<any, any>[] = [
+  bubbleSortVisualization,
+  selectionSortVisualization,
+  insertionSortVisualization,
+];
