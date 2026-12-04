@@ -1,4 +1,5 @@
 import { CSSProperties, useMemo, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { Play, Pause, SkipBack, SkipForward, RotateCcw, Volume2, VolumeX } from 'lucide-react';
 import { DOMAIN_LABELS, useI18n } from '../core/i18n';
 import { BaseStep, VisualizationModule } from '../core/types';
@@ -121,24 +122,31 @@ export function SimulationWorkspace<TParams, TStep extends BaseStep>({
       </div>
 
       {/* Bilingual Step Explanation Box */}
-      {currentStep && (
-        <div
-          style={{
-            background: 'var(--vt-surface)',
-            border: '1px solid var(--vt-border)',
-            borderLeft: '4px solid var(--vt-accent)',
-            padding: '14px 18px',
-            borderRadius: 12,
-          }}
-        >
-          <div style={{ fontSize: 13, color: 'var(--vt-accent)', fontWeight: 700, marginBottom: 4 }}>
-            {t(ui.stepLabel)} {player.currentIndex + 1} / {steps.length}: {t(currentStep.title)}
-          </div>
-          <div style={{ fontSize: 14.5, lineHeight: 1.55, color: 'var(--vt-text)' }}>
-            {t(currentStep.explanation)}
-          </div>
-        </div>
-      )}
+      <AnimatePresence mode="wait">
+        {currentStep && (
+          <motion.div
+            key={currentStep.stepIndex}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={{ duration: 0.18, ease: 'easeOut' }}
+            style={{
+              background: 'var(--vt-surface)',
+              border: '1px solid var(--vt-border)',
+              borderLeft: '4px solid var(--vt-accent)',
+              padding: '14px 18px',
+              borderRadius: 12,
+            }}
+          >
+            <div style={{ fontSize: 13, color: 'var(--vt-accent)', fontWeight: 700, marginBottom: 4 }}>
+              {t(ui.stepLabel)} {player.currentIndex + 1} / {steps.length}: {t(currentStep.title)}
+            </div>
+            <div style={{ fontSize: 14.5, lineHeight: 1.55, color: 'var(--vt-text)' }}>
+              {t(currentStep.explanation)}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Playback Controls */}
       <div
