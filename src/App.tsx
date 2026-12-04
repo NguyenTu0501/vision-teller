@@ -1,17 +1,24 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Eye, Languages, Moon, PanelLeftClose, PanelLeftOpen, Search, Sun } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Eye, Home, Languages, Moon, PanelLeftClose, PanelLeftOpen, Search, Sun } from 'lucide-react';
 import { SimulationWorkspace } from './components/SimulationWorkspace';
 import { DOMAIN_LABELS, I18nProvider, useI18n } from './core/i18n';
 import { ThemeProvider, useTheme } from './core/theme';
 import { VisualizationDomain } from './core/types';
+import { HomePage } from './pages/HomePage';
+import { NotFoundPage } from './pages/NotFoundPage';
 import { VISUALIZATION_REGISTRY } from './visualizations/registry';
 
-function StudioLayout() {
+interface StudioProps {
+  selectedId: string;
+  onNavigate: (path: string) => void;
+}
+
+function StudioLayout({ selectedId, onNavigate }: StudioProps) {
   const { locale, setLocale, t, ui } = useI18n();
   const { theme, toggleTheme } = useTheme();
   const [selectedDomain, setSelectedDomain] = useState<VisualizationDomain | 'all'>('all');
   const [query, setQuery] = useState('');
-  const [selectedId, setSelectedId] = useState(VISUALIZATION_REGISTRY[0]?.id ?? '');
   const [isMobile, setIsMobile] = useState(() =>
     typeof window !== 'undefined' ? window.innerWidth < 900 : false
   );
@@ -58,13 +65,12 @@ function StudioLayout() {
   ];
 
   const handleSelectModule = (id: string) => {
-    setSelectedId(id);
+    onNavigate(`/studio/${id}`);
     if (isMobile) setSidebarOpen(false);
   };
 
   return (
     <div style={{ display: 'flex', minHeight: '100vh', background: 'var(--vt-bg)', color: 'var(--vt-text)', position: 'relative' }}>
-      {/* Mobile Backdrop */}
       {isMobile && sidebarOpen && (
         <div
           onClick={() => setSidebarOpen(false)}
@@ -98,9 +104,22 @@ function StudioLayout() {
           transition: 'width 0.25s ease, padding 0.25s ease, opacity 0.2s ease',
         }}
       >
-        {/* Brand Header + Collapse Button */}
+        {/* Brand Header (clicks back to Home) + Collapse Button */}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, minWidth: 266 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <button
+            onClick={() => onNavigate('/')}
+            title={locale === 'vi' ? 'Về Trang chủ' : 'Back to Home'}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 10,
+              background: 'transparent',
+              border: 'none',
+              padding: 0,
+              cursor: 'pointer',
+              textAlign: 'left',
+            }}
+          >
             <div
               style={{
                 width: 34,
@@ -121,7 +140,7 @@ function StudioLayout() {
               </div>
               <div style={{ fontSize: 11, color: 'var(--vt-text-muted)' }}>{t(ui.appSubtitle)}</div>
             </div>
-          </div>
+          </button>
 
           <button
             onClick={() => setSidebarOpen(false)}
@@ -297,25 +316,47 @@ function StudioLayout() {
       >
         {!sidebarOpen && (
           <div style={{ marginBottom: 14, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
-            <button
-              onClick={() => setSidebarOpen(true)}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 8,
-                padding: '7px 12px',
-                borderRadius: 9,
-                border: '1px solid var(--vt-border-strong)',
-                background: 'var(--vt-surface)',
-                color: 'var(--vt-text)',
-                fontSize: 13,
-                fontWeight: 600,
-                cursor: 'pointer',
-              }}
-            >
-              <PanelLeftOpen size={16} color="var(--vt-accent)" />
-              <span>{locale === 'vi' ? 'Mở danh mục' : 'Open Menu'}</span>
-            </button>
+            <div style={{ display: 'flex', gap: 8 }}>
+              <button
+                onClick={() => setSidebarOpen(true)}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 8,
+                  padding: '7px 12px',
+                  borderRadius: 9,
+                  border: '1px solid var(--vt-border-strong)',
+                  background: 'var(--vt-surface)',
+                  color: 'var(--vt-text)',
+                  fontSize: 13,
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                }}
+              >
+                <PanelLeftOpen size={16} color="var(--vt-accent)" />
+                <span>{locale === 'vi' ? 'Mở danh mục' : 'Open Menu'}</span>
+              </button>
+
+              <button
+                onClick={() => onNavigate('/')}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 6,
+                  padding: '7px 12px',
+                  borderRadius: 9,
+                  border: '1px solid var(--vt-border-strong)',
+                  background: 'var(--vt-surface)',
+                  color: 'var(--vt-text)',
+                  fontSize: 13,
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                }}
+              >
+                <Home size={15} />
+                <span>{locale === 'vi' ? 'Trang chủ' : 'Home'}</span>
+              </button>
+            </div>
 
             <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--vt-text-muted)' }}>
               {t(ui.appTitle)}
@@ -333,11 +374,60 @@ function StudioLayout() {
   );
 }
 
+function RouterView() {
+  const [path, setPath] = useState(() =>
+    typeof window !== 'undefined' ? window.location.pathname : '/'
+  );
+
+  useEffect(() => {
+    const onPopState = () => setPath(window.location.pathname);
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  const navigate = (nextPath: string) => {
+    if (nextPath !== path) {
+      window.history.pushState({}, '', nextPath);
+      setPath(nextPath);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  let pageKey = '404';
+  let pageNode = <NotFoundPage path={path} onNavigate={navigate} />;
+
+  if (path === '/' || path === '') {
+    pageKey = 'home';
+    pageNode = <HomePage onNavigate={navigate} />;
+  } else if (path === '/studio' || path === '/studio/') {
+    pageKey = 'studio';
+    pageNode = <StudioLayout selectedId={VISUALIZATION_REGISTRY[0]?.id ?? ''} onNavigate={navigate} />;
+  } else if (path.startsWith('/studio/')) {
+    const id = path.slice('/studio/'.length).replace(/\/+$/, '');
+    const exists = VISUALIZATION_REGISTRY.some((m) => m.id === id);
+    if (exists) {
+      pageKey = 'studio';
+      pageNode = <StudioLayout selectedId={id} onNavigate={navigate} />;
+    }
+  }
+
+  return (
+    <motion.div
+      key={pageKey}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.18 }}
+    >
+      {pageNode}
+    </motion.div>
+  );
+}
+
 export default function App() {
   return (
     <ThemeProvider>
       <I18nProvider>
-        <StudioLayout />
+        <RouterView />
       </I18nProvider>
     </ThemeProvider>
   );
