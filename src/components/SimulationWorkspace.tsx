@@ -21,6 +21,11 @@ export function SimulationWorkspace<TParams, TStep extends BaseStep>({
   const Renderer = module.Renderer;
   const Controls = module.Controls;
 
+  const handleParamsChange = (next: TParams) => {
+    player.reset();
+    setParams(next);
+  };
+
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
       {/* Header */}
@@ -63,7 +68,7 @@ export function SimulationWorkspace<TParams, TStep extends BaseStep>({
             border: '1px solid var(--vt-border)',
           }}
         >
-          <Controls params={params} onChange={setParams} />
+          <Controls params={params} onChange={handleParamsChange} />
         </div>
       )}
 
@@ -80,7 +85,7 @@ export function SimulationWorkspace<TParams, TStep extends BaseStep>({
           alignItems: 'center',
           justifyContent: 'center',
           padding: 24,
-          overflow: 'hidden',
+          overflowX: 'auto',
           boxShadow: 'var(--vt-shadow)',
         }}
       >
@@ -88,7 +93,7 @@ export function SimulationWorkspace<TParams, TStep extends BaseStep>({
       </div>
 
       {/* Step Timeline Scrubber */}
-      <div style={{ display: 'flex', gap: 6 }}>
+      <div style={{ display: 'flex', gap: steps.length > 25 ? 2 : 6 }}>
         {steps.map((s, idx) => (
           <button
             key={s.stepIndex}
