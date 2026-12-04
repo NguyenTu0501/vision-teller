@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
-import { Eye, Languages, Moon, Search, Sun } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { Eye, Languages, Moon, PanelLeftClose, PanelLeftOpen, Search, Sun } from 'lucide-react';
 import { SimulationWorkspace } from './components/SimulationWorkspace';
 import { DOMAIN_LABELS, I18nProvider, useI18n } from './core/i18n';
 import { ThemeProvider, useTheme } from './core/theme';
@@ -12,6 +12,22 @@ function StudioLayout() {
   const [selectedDomain, setSelectedDomain] = useState<VisualizationDomain | 'all'>('all');
   const [query, setQuery] = useState('');
   const [selectedId, setSelectedId] = useState(VISUALIZATION_REGISTRY[0]?.id ?? '');
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 900 : false
+  );
+  const [sidebarOpen, setSidebarOpen] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 900 : true
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 899px)');
+    const onChange = (e: MediaQueryListEvent) => {
+      setIsMobile(e.matches);
+      setSidebarOpen(!e.matches);
+    };
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
   const filteredModules = useMemo(() => {
     return VISUALIZATION_REGISTRY.filter((mod) => {
@@ -41,23 +57,49 @@ function StudioLayout() {
     'database',
   ];
 
+  const handleSelectModule = (id: string) => {
+    setSelectedId(id);
+    if (isMobile) setSidebarOpen(false);
+  };
+
   return (
-    <div style={{ display: 'flex', minHeight: '100vh', background: 'var(--vt-bg)', color: 'var(--vt-text)' }}>
-      {/* Sidebar */}
+    <div style={{ display: 'flex', minHeight: '100vh', background: 'var(--vt-bg)', color: 'var(--vt-text)', position: 'relative' }}>
+      {/* Mobile Backdrop */}
+      {isMobile && sidebarOpen && (
+        <div
+          onClick={() => setSidebarOpen(false)}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            background: 'rgba(2, 6, 23, 0.55)',
+            zIndex: 40,
+          }}
+        />
+      )}
+
+      {/* Collapsible & Responsive Sidebar */}
       <aside
         style={{
-          width: 316,
+          position: isMobile ? 'fixed' : 'relative',
+          top: 0,
+          left: 0,
+          bottom: 0,
+          zIndex: isMobile ? 50 : 1,
+          width: sidebarOpen ? 308 : 0,
           flexShrink: 0,
           background: 'var(--vt-sidebar)',
-          borderRight: '1px solid var(--vt-border)',
-          padding: 20,
+          borderRight: sidebarOpen ? '1px solid var(--vt-border)' : 'none',
+          padding: sidebarOpen ? 20 : 0,
+          opacity: sidebarOpen ? 1 : 0,
+          overflow: 'hidden',
           display: 'flex',
           flexDirection: 'column',
           gap: 16,
+          transition: 'width 0.25s ease, padding 0.25s ease, opacity 0.2s ease',
         }}
       >
-        {/* Brand Header */}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+        {/* Brand Header + Collapse Button */}
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, minWidth: 266 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             <div
               style={{
@@ -80,10 +122,27 @@ function StudioLayout() {
               <div style={{ fontSize: 11, color: 'var(--vt-text-muted)' }}>{t(ui.appSubtitle)}</div>
             </div>
           </div>
+
+          <button
+            onClick={() => setSidebarOpen(false)}
+            title={locale === 'vi' ? 'Thu gọn menu' : 'Collapse sidebar'}
+            style={{
+              padding: 6,
+              borderRadius: 8,
+              border: '1px solid var(--vt-border-strong)',
+              background: 'var(--vt-surface-2)',
+              color: 'var(--vt-text-muted)',
+              cursor: 'pointer',
+              display: 'inline-flex',
+              alignItems: 'center',
+            }}
+          >
+            <PanelLeftClose size={16} />
+          </button>
         </div>
 
         {/* Theme + Language Controls */}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, minWidth: 266 }}>
           <button
             onClick={toggleTheme}
             title={theme === 'dark' ? t(ui.lightMode) : t(ui.darkMode)}
@@ -139,7 +198,7 @@ function StudioLayout() {
         </div>
 
         {/* Search Input */}
-        <div style={{ position: 'relative' }}>
+        <div style={{ position: 'relative', minWidth: 266 }}>
           <Search
             size={15}
             color="var(--vt-text-muted)"
@@ -162,7 +221,7 @@ function StudioLayout() {
         </div>
 
         {/* Domain Filter Pills */}
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, minWidth: 266 }}>
           {domains.map((dom) => {
             const active = selectedDomain === dom;
             return (
@@ -187,12 +246,12 @@ function StudioLayout() {
           })}
         </div>
 
-        <div style={{ fontSize: 11, color: 'var(--vt-text-muted)', textTransform: 'uppercase', letterSpacing: 1, fontWeight: 700 }}>
+        <div style={{ fontSize: 11, color: 'var(--vt-text-muted)', textTransform: 'uppercase', letterSpacing: 1, fontWeight: 700, minWidth: 266 }}>
           {t(ui.modelsCount)} ({filteredModules.length})
         </div>
 
         {/* Module List */}
-        <nav style={{ display: 'flex', flexDirection: 'column', gap: 6, overflowY: 'auto' }}>
+        <nav style={{ display: 'flex', flexDirection: 'column', gap: 6, overflowY: 'auto', minWidth: 266 }}>
           {filteredModules.length === 0 && (
             <div style={{ fontSize: 13, color: 'var(--vt-text-muted)', padding: 8 }}>{t(ui.emptyState)}</div>
           )}
@@ -201,7 +260,7 @@ function StudioLayout() {
             return (
               <button
                 key={item.id}
-                onClick={() => setSelectedId(item.id)}
+                onClick={() => handleSelectModule(item.id)}
                 style={{
                   textAlign: 'left',
                   padding: '10px 12px',
@@ -225,7 +284,45 @@ function StudioLayout() {
       </aside>
 
       {/* Main Workspace */}
-      <main style={{ flex: 1, padding: '28px 36px', maxWidth: 1040, margin: '0 auto', width: '100%' }}>
+      <main
+        style={{
+          flex: 1,
+          minWidth: 0,
+          padding: isMobile ? '16px' : '24px 36px',
+          maxWidth: sidebarOpen ? 1160 : 1380,
+          margin: '0 auto',
+          width: '100%',
+          transition: 'max-width 0.25s ease',
+        }}
+      >
+        {!sidebarOpen && (
+          <div style={{ marginBottom: 14, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
+            <button
+              onClick={() => setSidebarOpen(true)}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 8,
+                padding: '7px 12px',
+                borderRadius: 9,
+                border: '1px solid var(--vt-border-strong)',
+                background: 'var(--vt-surface)',
+                color: 'var(--vt-text)',
+                fontSize: 13,
+                fontWeight: 600,
+                cursor: 'pointer',
+              }}
+            >
+              <PanelLeftOpen size={16} color="var(--vt-accent)" />
+              <span>{locale === 'vi' ? 'Mở danh mục' : 'Open Menu'}</span>
+            </button>
+
+            <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--vt-text-muted)' }}>
+              {t(ui.appTitle)}
+            </span>
+          </div>
+        )}
+
         {activeModule ? (
           <SimulationWorkspace key={activeModule.id} module={activeModule} />
         ) : (

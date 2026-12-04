@@ -11,6 +11,9 @@
 - [x] `quick-sort`: Divide & Conquer Lomuto partitioning with Pivot, `i`/`j` pointers, active subarray range, and recursion depth.
 - [x] `merge-sort`: Recursive Left/Right splitting, temporary merge buffer, and depth-aware animation.
 
+## Databases (`database`)
+- [x] `sql-select-where`: Interactive SQL `SELECT ... FROM users [WHERE ...]` pipeline with live mock table scanning, row filtering, column projection, and custom query input.
+
 ## Planned Topics
 - [ ] `js-event-loop`: Call Stack, Web APIs, Microtask Queue, and Macrotask Queue execution order.
 - [ ] `jwt-auth-flow`: Access Token & Refresh Token lifecycle with silent token rotation.
