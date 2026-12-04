@@ -1,6 +1,7 @@
 import { VisualizationModule } from '../core/types';
 import { bubbleSortVisualization } from './algorithms/bubble-sort';
 import { insertionSortVisualization } from './algorithms/insertion-sort';
+import { quickSortVisualization } from './algorithms/quick-sort';
 import { selectionSortVisualization } from './algorithms/selection-sort';
 
 // Register new visualization modules here
@@ -9,4 +10,5 @@ export const VISUALIZATION_REGISTRY: VisualizationModule<any, any>[] = [
   bubbleSortVisualization,
   selectionSortVisualization,
   insertionSortVisualization,
+  quickSortVisualization,
 ];
