@@ -11,6 +11,10 @@
 - [x] `quick-sort`: Divide & Conquer Lomuto partitioning with Pivot, `i`/`j` pointers, active subarray range, and recursion depth.
 - [x] `merge-sort`: Recursive Left/Right splitting, temporary merge buffer, and depth-aware animation.
 - [x] `binary-tree`: Interactive BST with Insert, Delete (including Root Inorder Successor), BFT, DFT (Pre/In/Post), BFS, and DFS.
+- [x] `array-operations`: Contiguous memory Array with Insert, Update, Delete, and Traversal.
+- [x] `singly-linked-list`: Singly Linked List (`next → null`) with Insert, Update, Delete, and Traversal.
+- [x] `doubly-linked-list`: Doubly Linked List (`prev ⇄ next`) with Insert, Update, Delete, and Traversal.
+- [x] `circular-linked-list`: Circular Linked List (`tail.next → HEAD`) with Insert, Update, Delete, and Traversal.
 
 ## Databases (`database`)
 - [x] `sql-select-where`: Interactive SQL `SELECT ... FROM users [WHERE ...]` pipeline with live mock table scanning, row filtering, column projection, and custom query input.
