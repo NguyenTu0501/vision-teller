@@ -187,7 +187,7 @@ function StudioLayout() {
                   fontWeight: 700,
                   cursor: 'pointer',
                   background: locale === lang ? 'var(--vt-accent)' : 'transparent',
-                  color: locale === lang ? '#0f172a' : 'var(--vt-text-muted)',
+                  color: locale === lang ? 'var(--vt-accent-text)' : 'var(--vt-text-muted)',
                   textTransform: 'uppercase',
                 }}
               >

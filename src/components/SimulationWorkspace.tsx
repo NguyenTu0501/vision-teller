@@ -188,7 +188,7 @@ export function SimulationWorkspace<TParams, TStep extends BaseStep>({
               style={{
                 ...btnStyle,
                 background: player.speedMs === opt.ms ? 'var(--vt-accent)' : 'var(--vt-surface-2)',
-                color: player.speedMs === opt.ms ? '#0f172a' : 'var(--vt-text)',
+                color: player.speedMs === opt.ms ? 'var(--vt-accent-text)' : 'var(--vt-text)',
                 borderColor: player.speedMs === opt.ms ? 'var(--vt-accent)' : 'var(--vt-border-strong)',
                 fontWeight: 700,
               }}

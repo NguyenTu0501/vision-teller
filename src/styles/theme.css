@@ -11,6 +11,7 @@
   --vt-text: #f8fafc;
   --vt-text-muted: #94a3b8;
   --vt-accent: #38bdf8;
+  --vt-accent-text: #0f172a;
   --vt-accent-soft: rgba(56, 189, 248, 0.14);
   --vt-primary: #2563eb;
   --vt-primary-text: #ffffff;
@@ -31,6 +32,7 @@
   --vt-text: #0f172a;
   --vt-text-muted: #475569;
   --vt-accent: #0284c7;
+  --vt-accent-text: #ffffff;
   --vt-accent-soft: rgba(2, 132, 199, 0.1);
   --vt-primary: #2563eb;
   --vt-primary-text: #ffffff;

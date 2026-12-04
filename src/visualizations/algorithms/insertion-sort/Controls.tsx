@@ -48,7 +48,7 @@ export function InsertionSortControls({ params, onChange }: Props) {
           borderRadius: 8,
           border: 'none',
           background: 'var(--vt-accent)',
-          color: '#0f172a',
+          color: 'var(--vt-accent-text)',
           fontWeight: 600,
           cursor: 'pointer',
         }}
